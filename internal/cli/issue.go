@@ -120,6 +120,7 @@ downloaded (with the account's API key) into --out, default
 	cmd.Flags().StringVar(&outDir, "out", "", "directory for downloaded files (default <user cache dir>/lcli/<ID>)")
 	cmd.Flags().IntVar(&frames, "frames", 0, "extract this many still frames from each downloaded video (needs ffmpeg)")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print JSON instead of markdown")
+	cmd.AddCommand(a.issueStateCmd(), a.issueLabelCmd())
 	return cmd
 }
 

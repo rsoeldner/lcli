@@ -1,6 +1,6 @@
 # lcli
 
-Go CLI for reading and commenting on Linear issues across several Linear accounts.
+Go CLI for reading, commenting on and triaging (state, labels) Linear issues across several Linear accounts.
 
 ## Commands
 - Build: `go build ./...` (binary: `go build -o lcli .`)

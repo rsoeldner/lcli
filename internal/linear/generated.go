@@ -10,6 +10,100 @@ import (
 	"github.com/Khan/genqlient/graphql"
 )
 
+// AddIssueLabelIssueAddLabelIssuePayload includes the requested fields of the GraphQL type IssuePayload.
+// The GraphQL type's documentation follows.
+//
+// The result of an issue mutation, containing the created or updated issue and a success indicator.
+type AddIssueLabelIssueAddLabelIssuePayload struct {
+	// Whether the operation was successful.
+	Success bool `json:"success"`
+}
+
+// GetSuccess returns AddIssueLabelIssueAddLabelIssuePayload.Success, and is useful for accessing the field via an interface.
+func (v *AddIssueLabelIssueAddLabelIssuePayload) GetSuccess() bool { return v.Success }
+
+// AddIssueLabelResponse is returned by AddIssueLabel on success.
+type AddIssueLabelResponse struct {
+	// Adds a label to an issue.
+	IssueAddLabel AddIssueLabelIssueAddLabelIssuePayload `json:"issueAddLabel"`
+}
+
+// GetIssueAddLabel returns AddIssueLabelResponse.IssueAddLabel, and is useful for accessing the field via an interface.
+func (v *AddIssueLabelResponse) GetIssueAddLabel() AddIssueLabelIssueAddLabelIssuePayload {
+	return v.IssueAddLabel
+}
+
+// AvailableLabelsIssueLabelsIssueLabelConnection includes the requested fields of the GraphQL type IssueLabelConnection.
+type AvailableLabelsIssueLabelsIssueLabelConnection struct {
+	Nodes    []AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel `json:"nodes"`
+	PageInfo AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo          `json:"pageInfo"`
+}
+
+// GetNodes returns AvailableLabelsIssueLabelsIssueLabelConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnection) GetNodes() []AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel {
+	return v.Nodes
+}
+
+// GetPageInfo returns AvailableLabelsIssueLabelsIssueLabelConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnection) GetPageInfo() AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo {
+	return v.PageInfo
+}
+
+// AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel includes the requested fields of the GraphQL type IssueLabel.
+// The GraphQL type's documentation follows.
+//
+// Labels that can be associated with issues. Labels help categorize and filter issues across a workspace. They can be workspace-level (shared across all teams) or team-scoped. Labels have a color for visual identification and can be organized hierarchically into groups, where a parent label acts as a group containing child labels. Labels may also be inherited from parent teams to sub-teams.
+type AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// The label's name.
+	Name string `json:"name"`
+	// Whether the label is a group. When true, this label acts as a container for child labels and cannot be directly applied to issues or projects. When false, the label can be directly applied.
+	IsGroup bool `json:"isGroup"`
+}
+
+// GetId returns AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel.Id, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel) GetId() string { return v.Id }
+
+// GetName returns AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel.Name, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel) GetName() string {
+	return v.Name
+}
+
+// GetIsGroup returns AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel.IsGroup, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel) GetIsGroup() bool {
+	return v.IsGroup
+}
+
+// AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+type AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo struct {
+	// Indicates if there are more results when paginating forward.
+	HasNextPage bool `json:"hasNextPage"`
+	// Cursor representing the last result in the paginated results.
+	EndCursor string `json:"endCursor"`
+}
+
+// GetHasNextPage returns AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetEndCursor returns AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsIssueLabelsIssueLabelConnectionPageInfo) GetEndCursor() string {
+	return v.EndCursor
+}
+
+// AvailableLabelsResponse is returned by AvailableLabels on success.
+type AvailableLabelsResponse struct {
+	// All issue labels. Returns a paginated list of labels visible to the authenticated user, including both workspace-level and team-scoped labels.
+	IssueLabels AvailableLabelsIssueLabelsIssueLabelConnection `json:"issueLabels"`
+}
+
+// GetIssueLabels returns AvailableLabelsResponse.IssueLabels, and is useful for accessing the field via an interface.
+func (v *AvailableLabelsResponse) GetIssueLabels() AvailableLabelsIssueLabelsIssueLabelConnection {
+	return v.IssueLabels
+}
+
 // CommentByIDComment includes the requested fields of the GraphQL type Comment.
 // The GraphQL type's documentation follows.
 //
@@ -647,6 +741,91 @@ type IssueDetailsResponse struct {
 // GetIssue returns IssueDetailsResponse.Issue, and is useful for accessing the field via an interface.
 func (v *IssueDetailsResponse) GetIssue() IssueDetailsIssue { return v.Issue }
 
+// IssueLabelsIssue includes the requested fields of the GraphQL type Issue.
+// The GraphQL type's documentation follows.
+//
+// An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes.
+type IssueLabelsIssue struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// Issue's human readable identifier (e.g. ENG-123).
+	Identifier string `json:"identifier"`
+	// Issue URL.
+	Url string `json:"url"`
+	// The team that the issue belongs to. Every issue must belong to exactly one team, which determines the available workflow states, labels, and other team-specific configuration.
+	Team IssueLabelsIssueTeam `json:"team"`
+	// Labels associated with this issue.
+	Labels IssueLabelsIssueLabelsIssueLabelConnection `json:"labels"`
+}
+
+// GetId returns IssueLabelsIssue.Id, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssue) GetId() string { return v.Id }
+
+// GetIdentifier returns IssueLabelsIssue.Identifier, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssue) GetIdentifier() string { return v.Identifier }
+
+// GetUrl returns IssueLabelsIssue.Url, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssue) GetUrl() string { return v.Url }
+
+// GetTeam returns IssueLabelsIssue.Team, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssue) GetTeam() IssueLabelsIssueTeam { return v.Team }
+
+// GetLabels returns IssueLabelsIssue.Labels, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssue) GetLabels() IssueLabelsIssueLabelsIssueLabelConnection { return v.Labels }
+
+// IssueLabelsIssueLabelsIssueLabelConnection includes the requested fields of the GraphQL type IssueLabelConnection.
+type IssueLabelsIssueLabelsIssueLabelConnection struct {
+	Nodes []IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel `json:"nodes"`
+}
+
+// GetNodes returns IssueLabelsIssueLabelsIssueLabelConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssueLabelsIssueLabelConnection) GetNodes() []IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel {
+	return v.Nodes
+}
+
+// IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel includes the requested fields of the GraphQL type IssueLabel.
+// The GraphQL type's documentation follows.
+//
+// Labels that can be associated with issues. Labels help categorize and filter issues across a workspace. They can be workspace-level (shared across all teams) or team-scoped. Labels have a color for visual identification and can be organized hierarchically into groups, where a parent label acts as a group containing child labels. Labels may also be inherited from parent teams to sub-teams.
+type IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// The label's name.
+	Name string `json:"name"`
+}
+
+// GetId returns IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel.Id, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel) GetId() string { return v.Id }
+
+// GetName returns IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel.Name, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssueLabelsIssueLabelConnectionNodesIssueLabel) GetName() string { return v.Name }
+
+// IssueLabelsIssueTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent.
+type IssueLabelsIssueTeam struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs.
+	Key string `json:"key"`
+}
+
+// GetId returns IssueLabelsIssueTeam.Id, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssueTeam) GetId() string { return v.Id }
+
+// GetKey returns IssueLabelsIssueTeam.Key, and is useful for accessing the field via an interface.
+func (v *IssueLabelsIssueTeam) GetKey() string { return v.Key }
+
+// IssueLabelsResponse is returned by IssueLabels on success.
+type IssueLabelsResponse struct {
+	// One specific issue, looked up by its unique identifier.
+	Issue IssueLabelsIssue `json:"issue"`
+}
+
+// GetIssue returns IssueLabelsResponse.Issue, and is useful for accessing the field via an interface.
+func (v *IssueLabelsResponse) GetIssue() IssueLabelsIssue { return v.Issue }
+
 // IssueRefIssue includes the requested fields of the GraphQL type Issue.
 // The GraphQL type's documentation follows.
 //
@@ -677,6 +856,174 @@ type IssueRefResponse struct {
 
 // GetIssue returns IssueRefResponse.Issue, and is useful for accessing the field via an interface.
 func (v *IssueRefResponse) GetIssue() IssueRefIssue { return v.Issue }
+
+// IssueWorkflowIssue includes the requested fields of the GraphQL type Issue.
+// The GraphQL type's documentation follows.
+//
+// An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes.
+type IssueWorkflowIssue struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// Issue's human readable identifier (e.g. ENG-123).
+	Identifier string `json:"identifier"`
+	// Issue URL.
+	Url string `json:"url"`
+	// The workflow state (issue status) that the issue is currently in. Workflow states represent the issue's progress through the team's workflow, such as Triage, Todo, In Progress, Done, or Canceled.
+	State IssueWorkflowIssueStateWorkflowState `json:"state"`
+	// The team that the issue belongs to. Every issue must belong to exactly one team, which determines the available workflow states, labels, and other team-specific configuration.
+	Team IssueWorkflowIssueTeam `json:"team"`
+}
+
+// GetId returns IssueWorkflowIssue.Id, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssue) GetId() string { return v.Id }
+
+// GetIdentifier returns IssueWorkflowIssue.Identifier, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssue) GetIdentifier() string { return v.Identifier }
+
+// GetUrl returns IssueWorkflowIssue.Url, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssue) GetUrl() string { return v.Url }
+
+// GetState returns IssueWorkflowIssue.State, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssue) GetState() IssueWorkflowIssueStateWorkflowState { return v.State }
+
+// GetTeam returns IssueWorkflowIssue.Team, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssue) GetTeam() IssueWorkflowIssueTeam { return v.Team }
+
+// IssueWorkflowIssueStateWorkflowState includes the requested fields of the GraphQL type WorkflowState.
+// The GraphQL type's documentation follows.
+//
+// A state in a team's workflow, representing an issue status such as Triage, Backlog, Todo, In Progress, In Review, Done, or Canceled. Each team has its own set of workflow states that define the progression of issues through the team's process. Workflow states have a type that categorizes them (triage, backlog, unstarted, started, completed, canceled), a position that determines their display order, and a color for visual identification. States can be inherited from parent teams to sub-teams.
+type IssueWorkflowIssueStateWorkflowState struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// The state's human-readable name (e.g., 'In Progress', 'Done', 'Backlog').
+	Name string `json:"name"`
+}
+
+// GetId returns IssueWorkflowIssueStateWorkflowState.Id, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueStateWorkflowState) GetId() string { return v.Id }
+
+// GetName returns IssueWorkflowIssueStateWorkflowState.Name, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueStateWorkflowState) GetName() string { return v.Name }
+
+// IssueWorkflowIssueTeam includes the requested fields of the GraphQL type Team.
+// The GraphQL type's documentation follows.
+//
+// A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent.
+type IssueWorkflowIssueTeam struct {
+	// The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs.
+	Key string `json:"key"`
+	// The states that define the workflow associated with the team.
+	States IssueWorkflowIssueTeamStatesWorkflowStateConnection `json:"states"`
+}
+
+// GetKey returns IssueWorkflowIssueTeam.Key, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeam) GetKey() string { return v.Key }
+
+// GetStates returns IssueWorkflowIssueTeam.States, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeam) GetStates() IssueWorkflowIssueTeamStatesWorkflowStateConnection {
+	return v.States
+}
+
+// IssueWorkflowIssueTeamStatesWorkflowStateConnection includes the requested fields of the GraphQL type WorkflowStateConnection.
+type IssueWorkflowIssueTeamStatesWorkflowStateConnection struct {
+	Nodes []IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState `json:"nodes"`
+}
+
+// GetNodes returns IssueWorkflowIssueTeamStatesWorkflowStateConnection.Nodes, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeamStatesWorkflowStateConnection) GetNodes() []IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState {
+	return v.Nodes
+}
+
+// IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState includes the requested fields of the GraphQL type WorkflowState.
+// The GraphQL type's documentation follows.
+//
+// A state in a team's workflow, representing an issue status such as Triage, Backlog, Todo, In Progress, In Review, Done, or Canceled. Each team has its own set of workflow states that define the progression of issues through the team's process. Workflow states have a type that categorizes them (triage, backlog, unstarted, started, completed, canceled), a position that determines their display order, and a color for visual identification. States can be inherited from parent teams to sub-teams.
+type IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState struct {
+	// The unique identifier of the entity.
+	Id string `json:"id"`
+	// The state's human-readable name (e.g., 'In Progress', 'Done', 'Backlog').
+	Name string `json:"name"`
+	// The type of the state. One of "triage", "backlog", "unstarted", "started", "completed", "canceled", "duplicate".
+	Type string `json:"type"`
+	// The position of the state in the team's workflow. States are displayed in ascending order of position within their type group.
+	Position float64 `json:"position"`
+}
+
+// GetId returns IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState.Id, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState) GetId() string {
+	return v.Id
+}
+
+// GetName returns IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState.Name, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState) GetName() string {
+	return v.Name
+}
+
+// GetType returns IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState.Type, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState) GetType() string {
+	return v.Type
+}
+
+// GetPosition returns IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState.Position, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowIssueTeamStatesWorkflowStateConnectionNodesWorkflowState) GetPosition() float64 {
+	return v.Position
+}
+
+// IssueWorkflowResponse is returned by IssueWorkflow on success.
+type IssueWorkflowResponse struct {
+	// One specific issue, looked up by its unique identifier.
+	Issue IssueWorkflowIssue `json:"issue"`
+}
+
+// GetIssue returns IssueWorkflowResponse.Issue, and is useful for accessing the field via an interface.
+func (v *IssueWorkflowResponse) GetIssue() IssueWorkflowIssue { return v.Issue }
+
+// RemoveIssueLabelIssueRemoveLabelIssuePayload includes the requested fields of the GraphQL type IssuePayload.
+// The GraphQL type's documentation follows.
+//
+// The result of an issue mutation, containing the created or updated issue and a success indicator.
+type RemoveIssueLabelIssueRemoveLabelIssuePayload struct {
+	// Whether the operation was successful.
+	Success bool `json:"success"`
+}
+
+// GetSuccess returns RemoveIssueLabelIssueRemoveLabelIssuePayload.Success, and is useful for accessing the field via an interface.
+func (v *RemoveIssueLabelIssueRemoveLabelIssuePayload) GetSuccess() bool { return v.Success }
+
+// RemoveIssueLabelResponse is returned by RemoveIssueLabel on success.
+type RemoveIssueLabelResponse struct {
+	// Removes a label from an issue.
+	IssueRemoveLabel RemoveIssueLabelIssueRemoveLabelIssuePayload `json:"issueRemoveLabel"`
+}
+
+// GetIssueRemoveLabel returns RemoveIssueLabelResponse.IssueRemoveLabel, and is useful for accessing the field via an interface.
+func (v *RemoveIssueLabelResponse) GetIssueRemoveLabel() RemoveIssueLabelIssueRemoveLabelIssuePayload {
+	return v.IssueRemoveLabel
+}
+
+// SetIssueStateIssueUpdateIssuePayload includes the requested fields of the GraphQL type IssuePayload.
+// The GraphQL type's documentation follows.
+//
+// The result of an issue mutation, containing the created or updated issue and a success indicator.
+type SetIssueStateIssueUpdateIssuePayload struct {
+	// Whether the operation was successful.
+	Success bool `json:"success"`
+}
+
+// GetSuccess returns SetIssueStateIssueUpdateIssuePayload.Success, and is useful for accessing the field via an interface.
+func (v *SetIssueStateIssueUpdateIssuePayload) GetSuccess() bool { return v.Success }
+
+// SetIssueStateResponse is returned by SetIssueState on success.
+type SetIssueStateResponse struct {
+	// Updates an issue.
+	IssueUpdate SetIssueStateIssueUpdateIssuePayload `json:"issueUpdate"`
+}
+
+// GetIssueUpdate returns SetIssueStateResponse.IssueUpdate, and is useful for accessing the field via an interface.
+func (v *SetIssueStateResponse) GetIssueUpdate() SetIssueStateIssueUpdateIssuePayload {
+	return v.IssueUpdate
+}
 
 // UpdateCommentCommentUpdateCommentPayload includes the requested fields of the GraphQL type CommentPayload.
 // The GraphQL type's documentation follows.
@@ -803,6 +1150,30 @@ func (v *ViewerViewerUser) GetName() string { return v.Name }
 // GetEmail returns ViewerViewerUser.Email, and is useful for accessing the field via an interface.
 func (v *ViewerViewerUser) GetEmail() string { return v.Email }
 
+// __AddIssueLabelInput is used internally by genqlient
+type __AddIssueLabelInput struct {
+	Id      string `json:"id"`
+	LabelId string `json:"labelId"`
+}
+
+// GetId returns __AddIssueLabelInput.Id, and is useful for accessing the field via an interface.
+func (v *__AddIssueLabelInput) GetId() string { return v.Id }
+
+// GetLabelId returns __AddIssueLabelInput.LabelId, and is useful for accessing the field via an interface.
+func (v *__AddIssueLabelInput) GetLabelId() string { return v.LabelId }
+
+// __AvailableLabelsInput is used internally by genqlient
+type __AvailableLabelsInput struct {
+	TeamId string  `json:"teamId"`
+	After  *string `json:"after"`
+}
+
+// GetTeamId returns __AvailableLabelsInput.TeamId, and is useful for accessing the field via an interface.
+func (v *__AvailableLabelsInput) GetTeamId() string { return v.TeamId }
+
+// GetAfter returns __AvailableLabelsInput.After, and is useful for accessing the field via an interface.
+func (v *__AvailableLabelsInput) GetAfter() *string { return v.After }
+
 // __CommentByIDInput is used internally by genqlient
 type __CommentByIDInput struct {
 	Id string `json:"id"`
@@ -863,6 +1234,14 @@ type __IssueDetailsInput struct {
 // GetId returns __IssueDetailsInput.Id, and is useful for accessing the field via an interface.
 func (v *__IssueDetailsInput) GetId() string { return v.Id }
 
+// __IssueLabelsInput is used internally by genqlient
+type __IssueLabelsInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __IssueLabelsInput.Id, and is useful for accessing the field via an interface.
+func (v *__IssueLabelsInput) GetId() string { return v.Id }
+
 // __IssueRefInput is used internally by genqlient
 type __IssueRefInput struct {
 	Id string `json:"id"`
@@ -870,6 +1249,38 @@ type __IssueRefInput struct {
 
 // GetId returns __IssueRefInput.Id, and is useful for accessing the field via an interface.
 func (v *__IssueRefInput) GetId() string { return v.Id }
+
+// __IssueWorkflowInput is used internally by genqlient
+type __IssueWorkflowInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __IssueWorkflowInput.Id, and is useful for accessing the field via an interface.
+func (v *__IssueWorkflowInput) GetId() string { return v.Id }
+
+// __RemoveIssueLabelInput is used internally by genqlient
+type __RemoveIssueLabelInput struct {
+	Id      string `json:"id"`
+	LabelId string `json:"labelId"`
+}
+
+// GetId returns __RemoveIssueLabelInput.Id, and is useful for accessing the field via an interface.
+func (v *__RemoveIssueLabelInput) GetId() string { return v.Id }
+
+// GetLabelId returns __RemoveIssueLabelInput.LabelId, and is useful for accessing the field via an interface.
+func (v *__RemoveIssueLabelInput) GetLabelId() string { return v.LabelId }
+
+// __SetIssueStateInput is used internally by genqlient
+type __SetIssueStateInput struct {
+	Id      string `json:"id"`
+	StateId string `json:"stateId"`
+}
+
+// GetId returns __SetIssueStateInput.Id, and is useful for accessing the field via an interface.
+func (v *__SetIssueStateInput) GetId() string { return v.Id }
+
+// GetStateId returns __SetIssueStateInput.StateId, and is useful for accessing the field via an interface.
+func (v *__SetIssueStateInput) GetStateId() string { return v.StateId }
 
 // __UpdateCommentInput is used internally by genqlient
 type __UpdateCommentInput struct {
@@ -882,6 +1293,87 @@ func (v *__UpdateCommentInput) GetId() string { return v.Id }
 
 // GetBody returns __UpdateCommentInput.Body, and is useful for accessing the field via an interface.
 func (v *__UpdateCommentInput) GetBody() string { return v.Body }
+
+// The mutation executed by AddIssueLabel.
+const AddIssueLabel_Operation = `
+mutation AddIssueLabel ($id: String!, $labelId: String!) {
+	issueAddLabel(id: $id, labelId: $labelId) {
+		success
+	}
+}
+`
+
+func AddIssueLabel(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	labelId string,
+) (data_ *AddIssueLabelResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AddIssueLabel",
+		Query:  AddIssueLabel_Operation,
+		Variables: &__AddIssueLabelInput{
+			Id:      id,
+			LabelId: labelId,
+		},
+	}
+
+	data_ = &AddIssueLabelResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by AvailableLabels.
+const AvailableLabels_Operation = `
+query AvailableLabels ($teamId: ID!, $after: String) {
+	issueLabels(first: 250, after: $after, filter: {or:[{team:{null:true}},{team:{id:{eq:$teamId}}}]}) {
+		nodes {
+			id
+			name
+			isGroup
+		}
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+	}
+}
+`
+
+// Labels an issue of the team can carry: the team's own and the workspace's.
+func AvailableLabels(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	teamId string,
+	after *string,
+) (data_ *AvailableLabelsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AvailableLabels",
+		Query:  AvailableLabels_Operation,
+		Variables: &__AvailableLabelsInput{
+			TeamId: teamId,
+			After:  after,
+		},
+	}
+
+	data_ = &AvailableLabelsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
 
 // The query executed by CommentByID.
 const CommentByID_Operation = `
@@ -1138,6 +1630,52 @@ func IssueDetails(
 	return data_, err_
 }
 
+// The query executed by IssueLabels.
+const IssueLabels_Operation = `
+query IssueLabels ($id: String!) {
+	issue(id: $id) {
+		id
+		identifier
+		url
+		team {
+			id
+			key
+		}
+		labels(first: 250) {
+			nodes {
+				id
+				name
+			}
+		}
+	}
+}
+`
+
+func IssueLabels(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *IssueLabelsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "IssueLabels",
+		Query:  IssueLabels_Operation,
+		Variables: &__IssueLabelsInput{
+			Id: id,
+		},
+	}
+
+	data_ = &IssueLabelsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by IssueRef.
 const IssueRef_Operation = `
 query IssueRef ($id: String!) {
@@ -1163,6 +1701,129 @@ func IssueRef(
 	}
 
 	data_ = &IssueRefResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by IssueWorkflow.
+const IssueWorkflow_Operation = `
+query IssueWorkflow ($id: String!) {
+	issue(id: $id) {
+		id
+		identifier
+		url
+		state {
+			id
+			name
+		}
+		team {
+			key
+			states(first: 250) {
+				nodes {
+					id
+					name
+					type
+					position
+				}
+			}
+		}
+	}
+}
+`
+
+func IssueWorkflow(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *IssueWorkflowResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "IssueWorkflow",
+		Query:  IssueWorkflow_Operation,
+		Variables: &__IssueWorkflowInput{
+			Id: id,
+		},
+	}
+
+	data_ = &IssueWorkflowResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by RemoveIssueLabel.
+const RemoveIssueLabel_Operation = `
+mutation RemoveIssueLabel ($id: String!, $labelId: String!) {
+	issueRemoveLabel(id: $id, labelId: $labelId) {
+		success
+	}
+}
+`
+
+func RemoveIssueLabel(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	labelId string,
+) (data_ *RemoveIssueLabelResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "RemoveIssueLabel",
+		Query:  RemoveIssueLabel_Operation,
+		Variables: &__RemoveIssueLabelInput{
+			Id:      id,
+			LabelId: labelId,
+		},
+	}
+
+	data_ = &RemoveIssueLabelResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by SetIssueState.
+const SetIssueState_Operation = `
+mutation SetIssueState ($id: String!, $stateId: String!) {
+	issueUpdate(id: $id, input: {stateId:$stateId}) {
+		success
+	}
+}
+`
+
+func SetIssueState(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	stateId string,
+) (data_ *SetIssueStateResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "SetIssueState",
+		Query:  SetIssueState_Operation,
+		Variables: &__SetIssueStateInput{
+			Id:      id,
+			StateId: stateId,
+		},
+	}
+
+	data_ = &SetIssueStateResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

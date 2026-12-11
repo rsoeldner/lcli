@@ -154,3 +154,85 @@ mutation FileUpload($contentType: String!, $filename: String!, $size: Int!) {
     }
   }
 }
+
+query IssueWorkflow($id: String!) {
+  issue(id: $id) {
+    id
+    identifier
+    url
+    state {
+      id
+      name
+    }
+    team {
+      key
+      states(first: 250) {
+        nodes {
+          id
+          name
+          type
+          position
+        }
+      }
+    }
+  }
+}
+
+query IssueLabels($id: String!) {
+  issue(id: $id) {
+    id
+    identifier
+    url
+    team {
+      id
+      key
+    }
+    labels(first: 250) {
+      nodes {
+        id
+        name
+      }
+    }
+  }
+}
+
+# Labels an issue of the team can carry: the team's own and the workspace's.
+query AvailableLabels(
+  $teamId: ID!
+  # @genqlient(pointer: true)
+  $after: String
+) {
+  issueLabels(
+    first: 250
+    after: $after
+    filter: { or: [{ team: { null: true } }, { team: { id: { eq: $teamId } } }] }
+  ) {
+    nodes {
+      id
+      name
+      isGroup
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+mutation SetIssueState($id: String!, $stateId: String!) {
+  issueUpdate(id: $id, input: { stateId: $stateId }) {
+    success
+  }
+}
+
+mutation AddIssueLabel($id: String!, $labelId: String!) {
+  issueAddLabel(id: $id, labelId: $labelId) {
+    success
+  }
+}
+
+mutation RemoveIssueLabel($id: String!, $labelId: String!) {
+  issueRemoveLabel(id: $id, labelId: $labelId) {
+    success
+  }
+}

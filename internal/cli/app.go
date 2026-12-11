@@ -116,8 +116,8 @@ func (a *App) rootCmd() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "lcli",
 		Short: "Read and comment on Linear issues across several Linear accounts",
-		Long: `lcli reads Linear issues (including uploaded images) and writes comments
-with attached images or videos. The account is chosen from the issue
+		Long: `lcli reads Linear issues (including uploaded images), writes comments
+with attached images or videos, and changes an issue's state or labels. The account is chosen from the issue
 identifier's team key (ENG-123 -> team ENG) as mapped in the config file;
 --account overrides it.
 

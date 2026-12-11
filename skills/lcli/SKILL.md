@@ -1,6 +1,6 @@
 ---
 name: lcli
-description: Read Linear issues (including uploaded screenshots and videos) and post or fix comments with attached images/videos via the lcli CLI, across multiple Linear accounts. Use when the user mentions a Linear issue ID like ENG-123, a linear.app issue URL, or asks to report findings, progress or a fix on a Linear ticket.
+description: Read Linear issues (including uploaded screenshots and videos), post or fix comments with attached images/videos, and change an issue's workflow state or labels via the lcli CLI, across multiple Linear accounts. Use when the user mentions a Linear issue ID like ENG-123, a linear.app issue URL, or asks to report findings, progress or a fix on a Linear ticket, move it (e.g. to In Review) or label it (e.g. Bug).
 ---
 
 # lcli — Linear issues and comments
@@ -60,6 +60,28 @@ lcli comment edit ENG-123 <COMMENT_ID> --append -m "Update: verified on staging.
 
 Find the comment ID in the `comment add` output or with `lcli comment list ENG-123`.
 Editing someone else's comment is expected to fail (Linear normally only lets the author edit); report that to the user. There is no delete.
+
+## Change the state or labels
+
+```sh
+lcli issue state ENG-123                 # the team's workflow states, current one marked
+lcli issue state ENG-123 "In Review"     # move the issue
+lcli issue label ENG-123                 # labels on the issue and labels available to it
+lcli issue label ENG-123 --add Bug --remove Feature
+```
+
+- Names are matched case-insensitively but must already exist in Linear; an
+  unknown name exits 1 and lists the valid ones. lcli cannot create states or
+  labels: tell the user to add them in Linear (states: Settings > Teams >
+  Workflow).
+- States differ per team. List them before moving an issue and never assume
+  a state like "In Review" exists.
+- Only change state or labels when the user asked for it. Both commands
+  support `--dry-run`, and repeating them is safe: an issue already in the
+  state, or already carrying the label, is reported and left alone.
+- All `--add`/`--remove` names are checked before anything changes, but the
+  changes are applied one by one; if one fails, the lines already printed
+  show what was applied.
 
 ## When a command was interrupted or its outcome is unclear
 
